@@ -1,0 +1,28 @@
+# Large exported image artifacts
+project4-controlnet-001/
+project4-controlnet-001.tar.gz
+*.tar
+*.tar.gz
+
+# Runtime outputs and model caches
+outputs/
+.cache/
+models/
+*.ckpt
+*.safetensors
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

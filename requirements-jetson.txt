@@ -1,0 +1,17 @@
+# Install PyTorch/torchvision for Jetson from NVIDIA first, then install this file.
+# See docs/jetson_xavier_setup.md for the exact flow.
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==0.34.2
+safetensors>=0.4.3
+pillow
+numpy
+pandas
+gradio==4.44.1
+fastapi==0.112.2
+starlette==0.38.6
+uvicorn==0.30.6
+anyio==4.4.0
+pydantic==2.8.2
+scikit-image
+protobuf

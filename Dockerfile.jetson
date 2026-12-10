@@ -1,0 +1,24 @@
+ARG BASE_IMAGE=nvcr.io/nvidia/l4t-pytorch:r35.3.1-pth2.0-py3
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/workspace/.cache/huggingface \
+    TRANSFORMERS_CACHE=/workspace/.cache/huggingface \
+    DIFFUSERS_CACHE=/workspace/.cache/huggingface
+
+WORKDIR /workspace/project4
+
+COPY requirements-jetson.txt .
+RUN python3 -m pip install --upgrade pip setuptools wheel && \
+    python3 -m pip install -r requirements-jetson.txt
+
+COPY README.md app.py ./
+COPY src ./src
+COPY scripts ./scripts
+COPY docs ./docs
+COPY assets ./assets
+
+EXPOSE 7860
+
+CMD ["python3", "app.py", "--device", "cuda", "--dtype", "float16", "--width", "384", "--height", "384", "--cpu-offload", "--host", "0.0.0.0", "--port", "7860"]
